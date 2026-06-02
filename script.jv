@@ -1,0 +1,57 @@
+// ACESSIBILIDADE
+
+const increaseBtn = document.getElementById('increase-font');
+const decreaseBtn = document.getElementById('decrease-font');
+const themeBtn = document.getElementById('toggle-theme');
+
+const startReadingBtn = document.getElementById('start-reading');
+const stopReadingBtn = document.getElementById('stop-reading');
+
+let currentFontSize = 16;
+
+// AUMENTAR FONTE
+increaseBtn.addEventListener('click', () => {
+
+  currentFontSize += 1;
+
+  document.documentElement.style.fontSize = `${currentFontSize}px`;
+
+});
+
+// DIMINUIR FONTE
+decreaseBtn.addEventListener('click', () => {
+
+  currentFontSize -= 1;
+
+  document.documentElement.style.fontSize = `${currentFontSize}px`;
+
+});
+
+// DARK MODE
+themeBtn.addEventListener('click', () => {
+
+  document.body.classList.toggle('light-mode');
+
+});
+
+// LEITURA POR VOZ
+let speech;
+
+startReadingBtn.addEventListener('click', () => {
+
+  const content = document.getElementById('main-content').innerText;
+
+  speech = new SpeechSynthesisUtterance(content);
+
+  speech.lang = 'pt-BR';
+
+  window.speechSynthesis.speak(speech);
+
+});
+
+// PARAR LEITURA
+stopReadingBtn.addEventListener('click', () => {
+
+  window.speechSynthesis.cancel();
+
+});
